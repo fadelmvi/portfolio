@@ -1,11 +1,55 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ArrowDown, ArrowUp, Github, Languages, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  Brain,
+  Github,
+  Globe,
+  Puzzle,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 import { getProjects, getAssetPath } from "@/lib/content";
+
+const PAGE_SIZE = 3;
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "Chrome Extension": Puzzle,
+  Web: Globe,
+  Mobile: Smartphone,
+  "AI/ML": Brain,
+};
+
+function slug(text: string) {
+  return text.toLowerCase().replace(/[^a-z]+/g, "-");
+}
+
 export function Projects() {
   const projects = getProjects();
+  const counts = new Map<string, number>();
+  projects.forEach((p) =>
+    counts.set(p.category, (counts.get(p.category) ?? 0) + 1),
+  );
+  const categories = [
+    "All",
+    ...[...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!),
+  ];
+  const [category, setCategory] = useState("All");
   const [showAll, setShowAll] = useState(false);
+  const filtered =
+    category === "All"
+      ? projects
+      : projects.filter((p) => p.category === category);
+  const visible = showAll ? filtered : filtered.slice(0, PAGE_SIZE);
+
+  function selectCategory(c: string) {
+    setCategory(c);
+    setShowAll(false);
+  }
+
   return (
     <section id="projects" className="shell content-section">
       <div className="section-heading">
@@ -22,78 +66,95 @@ export function Projects() {
           <br className="desktop-break" /> and ideas turned into something real.
         </p>
       </div>
+      <div
+        className="project-filters"
+        role="group"
+        aria-label="Filter projects by category"
+      >
+        {categories.map((c) => (
+          <button
+            key={c}
+            aria-pressed={category === c}
+            onClick={() => selectCategory(c)}
+          >
+            {c}
+            <span>{c === "All" ? projects.length : counts.get(c)}</span>
+          </button>
+        ))}
+      </div>
       <div className="project-grid" id="project-grid">
-        {(showAll ? projects : projects.slice(0, 4)).map((p) => (
-          <article className={`project-card project-${p.id}`} key={p.id}>
-            <div className="project-image">
-              {p.thumbnail.endsWith(".svg") ? (
-                <div className={`project-art ${p.id === "lingoria" ? "translation-art" : "brand-art"}`} aria-hidden="true">
-                  {p.id === "lingoria" ? <>
-                    <div className="translation-label"><Languages size={20} /> TWO LANGUAGES. ONE CONVERSATION.</div>
-                    <div className="translation-word">Hello<span>Halo.</span></div>
-                    <div className="translation-caption">EN <span>↔</span> ID <span className="translation-line" /> Lingoria</div>
-                  </> : <>
-                    <div className="brand-art-top"><Sparkles size={24} /><span>{p.technologies[0]} / {p.year}</span></div>
-                    <div className="brand-art-name">{p.title}<span>✳</span></div>
-                    <div className="brand-art-caption">{p.technologies.slice(1).join(" · ") || p.category}<ArrowUpRight size={22} /></div>
-                  </>}
-                </div>
-              ) : (
-                <div className="project-browser">
-                  <div className="project-screen"><Image
+        {visible.map((p) => {
+          const Icon = CATEGORY_ICONS[p.category] ?? Globe;
+          return (
+            <article
+              className={`project-card category-${slug(p.category)}`}
+              key={p.id}
+            >
+              <div className="project-image">
+                {p.thumbnail.endsWith(".svg") ? (
+                  <div className="project-art" aria-hidden="true">
+                    <div className="project-art-top">
+                      <span>{p.category}</span>
+                      <Icon size={18} />
+                    </div>
+                    <Icon
+                      className="project-art-mark"
+                      size={150}
+                      strokeWidth={1}
+                    />
+                    <strong>{p.title}</strong>
+                    <div className="project-art-caption">
+                      <span>{p.technologies.join(" · ")}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <Image
                     src={getAssetPath(p.thumbnail)}
                     alt={`${p.title} project preview`}
                     fill
-                    sizes="(max-width: 700px) 90vw, 600px"
+                    sizes="(max-width: 700px) 90vw, 380px"
                     className="project-thumbnail"
-                  /></div>
-                </div>
-              )}
-            </div>
-            <div className="project-info">
-              <div className="project-title">
-                <h3>{p.title}</h3>
-                <span className="project-year">
-                  {p.year}{p.featured ? " · Featured" : ""}
-                </span>
-                <div className="project-links">
-                  {p.githubUrl && (
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${p.title} on GitHub`}
-                    >
-                      <Github size={18} />
-                    </a>
-                  )}
-                  {p.liveUrl && (
-                    <a
-                      href={p.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${p.title}`}
-                    >
-                      <ArrowUpRight size={20} />
-                    </a>
-                  )}
-                </div>
+                  />
+                )}
               </div>
-              <p>{p.description}</p>
-              <div className="tags">
-                {p.technologies.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
+              <div className="project-info">
+                <div className="project-title">
+                  <h3>{p.title}</h3>
+                  <span className="project-year">{p.year}</span>
+                  <div className="project-links">
+                    {p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${p.title} on GitHub`}
+                      >
+                        <Github size={16} />
+                      </a>
+                    )}
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${p.title}`}
+                      >
+                        <ArrowUpRight size={18} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p>{p.description}</p>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
-      {projects.length > 4 && (
+      {filtered.length > PAGE_SIZE && (
         <div className="projects-more">
           <span>
-            {String(showAll ? projects.length : 4).padStart(2, "0")} OF{" "}
-            {projects.length} PROJECTS
+            {String(visible.length).padStart(2, "0")} OF {filtered.length}{" "}
+            PROJECTS
           </span>
           <button
             className="action secondary"

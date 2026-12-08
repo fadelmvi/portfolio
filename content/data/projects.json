@@ -1,16 +1,28 @@
 {
   "projects": [
     {
-      "id": "lingoria",
-      "title": "Lingoria",
-      "description": "An automatic Indonesian-English Telegram translation bot with translation modes, chat settings, and Docker deployment.",
-      "thumbnail": "/images/projects/lingoria.svg",
-      "category": "Private Project",
-      "featured": true,
+      "id": "inline-translate",
+      "title": "Inline Translate",
+      "description": "A Chrome extension that translates selected text between English and Indonesian in place as you drag, fully offline with Chrome's on-device Translator API.",
+      "thumbnail": "/images/projects/inline-translate.svg",
+      "category": "Chrome Extension",
+      "featured": false,
       "year": 2026,
       "liveUrl": null,
-      "githubUrl": "https://github.com/fadelmvi/lingoria",
-      "technologies": ["JavaScript", "Web Development"]
+      "githubUrl": "https://github.com/fadelmvi/inline-translate",
+      "technologies": ["JavaScript", "Chrome Extension", "Translator API"]
+    },
+    {
+      "id": "obsidian-notes",
+      "title": "Obsidian Notes",
+      "description": "A Chrome extension for browsing, reading, and editing Markdown notes from an Obsidian vault in the browser's side panel, with per-tab panels and light/dark themes.",
+      "thumbnail": "/images/projects/obsidian-notes.svg",
+      "category": "Chrome Extension",
+      "featured": false,
+      "year": 2026,
+      "liveUrl": null,
+      "githubUrl": null,
+      "technologies": ["JavaScript", "Chrome Extension", "Markdown"]
     },
     {
       "id": "keyphrase-extraction-with-textrank",
@@ -25,23 +37,11 @@
       "technologies": ["Python", "NLP", "TextRank"]
     },
     {
-      "id": "secretplace",
-      "title": "Secret Place",
-      "description": "A private mental health consultation app that connects users with psychologists and supports anonymous story sharing.",
-      "thumbnail": "/images/projects/secret%20place.png",
-      "category": "Private Project",
-      "featured": false,
-      "year": 2022,
-      "liveUrl": null,
-      "githubUrl": "https://github.com/fadelmvi/secretplace",
-      "technologies": ["JavaScript", "Web Application", "Mental Health"]
-    },
-    {
       "id": "nyampah-app",
       "title": "Nyampah App",
       "description": "A Flutter-based mobile app for waste management, helping users sort and manage trash more effectively.",
       "thumbnail": "/images/projects/nyampah-app.svg",
-      "category": "Mobile App",
+      "category": "Mobile",
       "featured": false,
       "year": 2023,
       "liveUrl": null,
@@ -49,11 +49,23 @@
       "technologies": ["Dart", "Flutter", "Mobile Development"]
     },
     {
+      "id": "secretplace",
+      "title": "Secret Place",
+      "description": "A private mental health consultation app that connects users with psychologists and supports anonymous story sharing.",
+      "thumbnail": "/images/projects/secret%20place.png",
+      "category": "Web",
+      "featured": false,
+      "year": 2022,
+      "liveUrl": null,
+      "githubUrl": "https://github.com/fadelmvi/secretplace",
+      "technologies": ["JavaScript", "Web Application", "Mental Health"]
+    },
+    {
       "id": "karirku",
       "title": "Karirku",
       "description": "A website to help users choose a career that suits their abilities, featuring internship recommendations that match their skills, built with React.js.",
       "thumbnail": "/images/projects/karirku.svg",
-      "category": "Web Development",
+      "category": "Web",
       "featured": false,
       "year": 2022,
       "liveUrl": null,
@@ -65,7 +77,7 @@
       "title": "Campusio",
       "description": "A consultation platform connecting users with quality mentors from top universities to help shape their career path.",
       "thumbnail": "/images/projects/campusio.svg",
-      "category": "Private Project",
+      "category": "Web",
       "featured": false,
       "year": 2022,
       "liveUrl": null,
@@ -77,7 +89,7 @@
       "title": "Ecommerce UI",
       "description": "A user interface implementation for an e-commerce platform, focused on clean design and product browsing experience.",
       "thumbnail": "/images/projects/ecommerce-ui.svg",
-      "category": "Web Development",
+      "category": "Web",
       "featured": false,
       "year": 2021,
       "liveUrl": null,
@@ -89,7 +101,7 @@
       "title": "TiketKita",
       "description": "A ticket buying and selling platform connecting ticket buyers with sellers.",
       "thumbnail": "/images/projects/tiketkita.svg",
-      "category": "Web Development",
+      "category": "Web",
       "featured": false,
       "year": 2021,
       "liveUrl": null,
